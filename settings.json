@@ -1,0 +1,22 @@
+{
+  "tocDoTuMoiPhut": 100,
+  "demNguocGiay": 10,
+  "batLoiCoY": true,
+  "tyLeLoiPhanTram": 0.5,
+  "batLuuLichSu": true,
+  "soKyTuLuuToiThieu": 300,
+  "soKyTuLuuToiDa": 600,  
+  "choTruocLuuGiay": 5,
+  "xemLuuLichSuGiay": 5,
+  "choSauLuuGiay": 5,
+  "khoangKyTuLoiToiThieu": 40,
+  "khoangKyTuLoiToiDa": 90,
+  "soLoiMoiDotToiThieu": 2,
+  "soLoiMoiDotToiDa": 3,
+  "xacSuatLoiTelex": 0.60,
+  "xacSuatLuuTruocKhiSua": 0.5,
+  "soTuCumSaiToiThieu": 1,
+  "soTuCumSaiToiDa": 3,
+  "batNhipTuNhien": true,
+  "hienBangTienDo": true
+}

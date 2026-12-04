@@ -1,0 +1,121 @@
+BÀI LÀM
+
+Quy ước chung: ký hiệu d^2(X, M) là bình phương khoảng cách Euclid từ điểm X đến tâm M; μ1^t, μ2^t là tâm cụm 1 và cụm 2 sau vòng t; dấu == nghĩa là xấp xỉ, kết quả cuối làm tròn 3 chữ số thập phân.
+
+CÂU 1. THUẬT TOÁN LLOYD
+
+Sáu điểm dữ liệu: A = (9, 2), B = (3, 1), C = (11, 3), D = (7, 2), E = (7, 3), F = (3, 0).
+Hai tâm ban đầu: μ1^0 = (3, 1) và μ2^0 = (11, 3).
+
+a/ Bước gán của vòng 1
+
+[[TABLE 7x6]]
+Điểm | Hiệu so với μ1^0 | d^2 đến μ1^0 | Hiệu so với μ2^0 | d^2 đến μ2^0 | Gán vào
+A(9, 2) | (6 ; 1) | 36 + 1 = 37 | (-2 ; -1) | 4 + 1 = 5 | Cụm 2
+B(3, 1) | (0 ; 0) | 0 | (-8 ; -2) | 64 + 4 = 68 | Cụm 1
+C(11, 3) | (8 ; 2) | 64 + 4 = 68 | (0 ; 0) | 0 | Cụm 2
+D(7, 2) | (4 ; 1) | 16 + 1 = 17 | (-4 ; -1) | 16 + 1 = 17 | Cụm 1
+E(7, 3) | (4 ; 2) | 16 + 4 = 20 | (-4 ; 0) | 16 + 0 = 16 | Cụm 2
+F(3, 0) | (0 ; -1) | 0 + 1 = 1 | (-8 ; -3) | 64 + 9 = 73 | Cụm 1
+[[ENDTABLE]]
+
+Sau bước gán: cụm 1 gồm B, D, F; cụm 2 gồm A, C, E.
+
+b/ Tâm sau vòng 1
+
+Cụm 1 (B, D, F): μ1^1 = ((3 + 7 + 3)/3 ; (1 + 2 + 0)/3) = (13/3 ; 1) == (4,333 ; 1,000).
+Cụm 2 (A, C, E): μ2^1 = ((9 + 11 + 7)/3 ; (2 + 3 + 3)/3) = (9 ; 8/3) == (9,000 ; 2,667).
+
+c/ Kiểm tra điểm D ở vòng 2
+
+d^2(D, μ1^1) = (8/3)^2 + 1^2 = 73/9 == 8,111; d^2(D, μ2^1) = (-2)^2 + (-2/3)^2 = 40/9 == 4,444.
+Vì 40/9 < 73/9, D chuyển từ cụm 1 sang cụm 2.
+Phân cụm sau vòng 2: cụm 1 gồm B, F; cụm 2 gồm A, C, D, E.
+
+d/ Tâm sau vòng 2
+
+Cụm 1 (B, F): μ1^2 = ((3 + 3)/2 ; (1 + 0)/2) = (6/2 ; 1/2) = (3,000 ; 0,500).
+Cụm 2 (A, C, D, E): μ2^2 = ((9 + 11 + 7 + 7)/4 ; (2 + 3 + 2 + 3)/4) = (34/4 ; 10/4) = (8,500 ; 2,500).
+
+e/ Điều kiện dừng
+
+Có thể dừng: vòng 3 không đổi cụm, nên tâm vẫn là μ1^2 = (3 ; 0,5), μ2^2 = (8,5 ; 2,5). Thuật toán đã hội tụ.
+
+f/ Thứ tự gán và cập nhật
+
+Đó không phải Lloyd mà là cập nhật tuần tự (online/MacQueen). Lloyd gán tất cả điểm với tâm cũ rồi mới cập nhật tâm; cập nhật sau từng điểm khiến kết quả phụ thuộc thứ tự duyệt.
+
+CÂU 2. MA TRẬN NHẦM LẪN VÀ CÁC CHỈ SỐ
+
+a/ Phân nhóm 12 tin nhắn
+
+TP = 4 (tin 2, 5, 6, 9); FN = 2 (tin 4, 11).
+FP = 2 (tin 8, 10); TN = 4 (tin 1, 3, 7, 12). Tổng: 4 + 2 + 2 + 4 = 12.
+
+Ma trận nhầm lẫn (thực tế theo hàng, dự đoán theo cột):
+
+[[TABLE 3x3]]
+Thực tế / Dự đoán | Dự đoán 1 (rác) | Dự đoán 0 (hợp lệ)
+Thực tế 1 (rác) | 4 | 2
+Thực tế 0 (hợp lệ) | 2 | 4
+[[ENDTABLE]]
+
+b/ Tính các chỉ số
+
+Accuracy = (TP + TN)/N = 8/12 == 0,667.
+Precision = TP/(TP + FP) = 4/6 == 0,667; Recall = TP/(TP + FN) = 4/6 == 0,667.
+F1 = 2*TP/(2*TP + FP + FN) = 8/12 == 0,667.
+FPR = FP/(FP + TN) = 2/6 == 0,333.
+
+c/ Diễn giải
+
+Precision 66,7%: trong 6 tin bị đánh dấu rác, có 4 tin thực sự là rác. Recall 66,7%: mô hình phát hiện 4 trong 6 tin rác thật.
+
+CÂU 3. HIỂU VÀ SỬ DỤNG CHỈ SỐ
+
+a/ Nhầm lẫn giữa FDR và FPR
+
+FP/(TP + FP) = 1 - Precision, tức FDR, không phải FPR.
+FPR = FP/(FP + TN). FDR xét các mẫu dự đoán dương; FPR xét các mẫu âm thật.
+
+b/ F1 với Precision = 0,60 và Recall = 0,20
+
+F1 = 2 * Precision * Recall/(Precision + Recall) = 2 * 0,60 * 0,20/(0,60 + 0,20) = 0,24/0,80 = 0,300.
+Giá trị 0,400 là trung bình cộng, không phải F1. Trung bình điều hòa cho trọng số lớn hơn giá trị thấp; vì Recall chỉ 0,20 nên F1 = 0,300.
+
+c/ Ràng buộc cho hệ thống phát hiện gian lận
+
+Ràng buộc Recall >= 0,90, vì mẫu số TP + FN là toàn bộ giao dịch gian lận thật.
+
+CÂU 4. DỮ LIỆU MẤT CÂN BẰNG VÀ MẪU SỐ BẰNG 0
+
+a/ Xác định TP, FN, FP, TN
+
+Trong 600 sản phẩm có 24 lỗi và 576 đạt. Mô hình đoán tất cả đều đạt nên TP = 0, FN = 24, FP = 0, TN = 576.
+
+b/ Accuracy và Recall
+
+Accuracy = 576/600 = 0,960; Recall = 0/24 = 0,000. Accuracy cao do 96% sản phẩm vốn đạt; Recall = 0 cho thấy mô hình không phát hiện được lỗi nào.
+
+c/ Precision và F1
+
+Precision = 0/0, không xác định vì không có dự đoán dương. F1 = 2*TP/(2*TP + FP + FN) = 0/24 = 0,000.
+
+CÂU 5. LỰA CHỌN MÔ HÌNH THEO YÊU CẦU SỬ DỤNG
+
+Tập đánh giá có 300 bình luận: 60 vi phạm (lớp dương) và 240 hợp lệ (lớp âm).
+
+a/ Recall và FPR của từng mô hình
+
+Recall = TP/(TP + FN); FPR = FP/(FP + TN).
+P (TP = 57, FN = 3, FP = 36, TN = 204): Recall = 57/60 = 0,950; FPR = 36/240 = 0,150.
+Q (TP = 45, FN = 15, FP = 12, TN = 228): Recall = 45/60 = 0,750; FPR = 12/240 = 0,050.
+
+b/ Chế độ đánh dấu để con người kiểm tra
+
+Yêu cầu: Recall >= 0,95 và FPR <= 0,15. P đạt cả hai ngưỡng; Q không đạt Recall (0,750 < 0,95). Chọn P.
+Dù F1(Q) = 0,769 > F1(P) = 0,745, Q không đáp ứng ngưỡng Recall; F1 cũng không phản ánh trực tiếp FPR.
+
+c/ Chế độ tự động ẩn bình luận
+
+Yêu cầu: FPR <= 0,05. P không đạt (0,15); Q đạt (0,05), nên chọn Q. Q bỏ sót FN = 15 trong 60 bình luận vi phạm.

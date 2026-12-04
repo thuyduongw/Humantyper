@@ -1,0 +1,185 @@
+
+CÂU 1. THUẬT TOÁN LLOYD
+
+Sáu điểm dữ liệu: A = (9, 2), B = (3, 1), C = (11, 3), D = (7, 2), E = (7, 3), F = (3, 0).
+Hai tâm ban đầu: μ1^0 = (3, 1) và μ2^0 = (11, 3).
+
+a/ Bước gán của vòng 1
+
+Với mỗi điểm, ta tính hiệu tọa độ so với từng tâm rồi lấy tổng bình phương.
+
+[[TABLE 7x6]]
+Điểm | Hiệu so với μ1^0 | d^2 đến μ1^0 | Hiệu so với μ2^0 | d^2 đến μ2^0 | Gán vào
+A(9, 2) | (6 ; 1) | 36 + 1 = 37 | (-2 ; -1) | 4 + 1 = 5 | Cụm 2
+B(3, 1) | (0 ; 0) | 0 | (-8 ; -2) | 64 + 4 = 68 | Cụm 1
+C(11, 3) | (8 ; 2) | 64 + 4 = 68 | (0 ; 0) | 0 | Cụm 2
+D(7, 2) | (4 ; 1) | 16 + 1 = 17 | (-4 ; -1) | 16 + 1 = 17 | Cụm 1
+E(7, 3) | (4 ; 2) | 16 + 4 = 20 | (-4 ; 0) | 16 + 0 = 16 | Cụm 2
+F(3, 0) | (0 ; -1) | 0 + 1 = 1 | (-8 ; -3) | 64 + 9 = 73 | Cụm 1
+[[ENDTABLE]]
+
+Nhận xét: điểm D cách đều hai tâm (17 và 17). Theo quy tắc đề bài, khi hai khoảng cách bằng nhau thì chọn cụm có chỉ số nhỏ hơn, do đó D thuộc cụm 1. Các điểm còn lại đều có một tâm gần hơn rõ ràng nên không cần áp dụng quy tắc này.
+Sau bước gán: cụm 1 gồm B, D, F; cụm 2 gồm A, C, E.
+
+b/ Tâm sau vòng 1
+
+Tâm mới bằng trung bình cộng từng tọa độ của các điểm trong cụm.
+Cụm 1 (B, D, F):
+Tọa độ thứ nhất: (3 + 7 + 3)/3 = 13/3 == 4,333.
+Tọa độ thứ hai: (1 + 2 + 0)/3 = 3/3 = 1.
+Suy ra μ1^1 = (13/3 ; 1) == (4,333 ; 1,000).
+Cụm 2 (A, C, E):
+Tọa độ thứ nhất: (9 + 11 + 7)/3 = 27/3 = 9.
+Tọa độ thứ hai: (2 + 3 + 3)/3 = 8/3 == 2,667.
+Suy ra μ2^1 = (9 ; 8/3) == (9,000 ; 2,667).
+
+c/ Kiểm tra điểm D ở vòng 2
+
+Đến μ1^1 = (13/3 ; 1): hiệu tọa độ là (7 - 13/3 ; 2 - 1) = (8/3 ; 1).
+d^2(D, μ1^1) = (8/3)^2 + 1^2 = 64/9 + 9/9 = 73/9 == 8,111.
+Đến μ2^1 = (9 ; 8/3): hiệu tọa độ là (7 - 9 ; 2 - 8/3) = (-2 ; -2/3).
+d^2(D, μ2^1) = (-2)^2 + (-2/3)^2 = 36/9 + 4/9 = 40/9 == 4,444.
+So sánh: 40/9 < 73/9, tức là bây giờ D gần tâm cụm 2 hơn. Kết luận: D đổi cụm, từ cụm 1 sang cụm 2.
+Phân cụm sau vòng 2: cụm 1 gồm B, F; cụm 2 gồm A, C, D, E.
+
+d/ Tâm sau vòng 2
+
+Cụm 1 (B, F): μ1^2 = ((3 + 3)/2 ; (1 + 0)/2) = (6/2 ; 1/2) = (3,000 ; 0,500).
+Cụm 2 (A, C, D, E): μ2^2 = ((9 + 11 + 7 + 7)/4 ; (2 + 3 + 2 + 3)/4) = (34/4 ; 10/4) = (8,500 ; 2,500).
+
+e/ Điều kiện dừng
+
+Có thể dừng. Lý do: ở vòng 3 không có điểm nào đổi nhãn, nghĩa là mỗi cụm vẫn gồm đúng những điểm như sau vòng 2. Tâm cụm được tính từ chính các điểm đó nên khi tính lại ta vẫn được μ1 = (3 ; 0,5) và μ2 = (8,5 ; 2,5), tức hai tâm không thay đổi. Gán không đổi và tâm không đổi nên các vòng tiếp theo sẽ lặp lại y hệt, thuật toán đã hội tụ.
+
+f/ Thứ tự gán và cập nhật
+
+Cách làm của bạn sinh viên đó không phải thuật toán Lloyd. Lloyd xử lý theo lô: trong một vòng, trước hết gán toàn bộ các điểm trong khi các tâm được giữ cố định (lấy từ vòng trước); chỉ sau khi gán xong tất cả mới chuyển sang bước cập nhật, tính lại mọi tâm một lần. Việc cập nhật tâm ngay sau mỗi điểm rồi dùng tâm mới để gán điểm kế tiếp là biến thể tuần tự (kiểu online, tương tự MacQueen). Khi đó điểm xét trước sẽ ảnh hưởng đến cách gán điểm xét sau, kết quả phụ thuộc vào thứ tự duyệt các điểm và nói chung không trùng với kết quả của Lloyd.
+
+CÂU 2. MA TRẬN NHẦM LẪN VÀ CÁC CHỈ SỐ
+
+a/ Phân nhóm 12 tin nhắn
+
+So nhãn thật y với nhãn dự đoán y^ của từng tin:
+Tin 1: y = 0, y^ = 0, thuộc TN.
+Tin 2: y = 1, y^ = 1, thuộc TP.
+Tin 3: y = 0, y^ = 0, thuộc TN.
+Tin 4: y = 1, y^ = 0, thuộc FN.
+Tin 5: y = 1, y^ = 1, thuộc TP.
+Tin 6: y = 1, y^ = 1, thuộc TP.
+Tin 7: y = 0, y^ = 0, thuộc TN.
+Tin 8: y = 0, y^ = 1, thuộc FP.
+Tin 9: y = 1, y^ = 1, thuộc TP.
+Tin 10: y = 0, y^ = 1, thuộc FP.
+Tin 11: y = 1, y^ = 0, thuộc FN.
+Tin 12: y = 0, y^ = 0, thuộc TN.
+
+Tổng hợp lại:
+TP = 4 (các tin 2, 5, 6, 9).
+FN = 2 (các tin 4, 11).
+FP = 2 (các tin 8, 10).
+TN = 4 (các tin 1, 3, 7, 12).
+Kiểm tra: 4 + 2 + 2 + 4 = 12, đúng bằng số tin nhắn của đề.
+
+Ma trận nhầm lẫn (hàng là nhãn thực tế, cột là nhãn dự đoán, lớp 1 xếp trước lớp 0):
+
+[[TABLE 3x3]]
+Thực tế / Dự đoán | Dự đoán 1 (rác) | Dự đoán 0 (hợp lệ)
+Thực tế 1 (rác) | 4 | 2
+Thực tế 0 (hợp lệ) | 2 | 4
+[[ENDTABLE]]
+
+b/ Tính các chỉ số
+
+Accuracy là tỷ lệ dự đoán đúng trên toàn bộ tin:
+Accuracy = (TP + TN)/(TP + FN + FP + TN) = (4 + 4)/(4 + 2 + 2 + 4) = 8/12 == 0,667.
+Precision là tỷ lệ đúng trong số tin bị đoán là rác:
+Precision = TP/(TP + FP) = 4/(4 + 2) = 4/6 == 0,667.
+Recall là tỷ lệ tin rác bị phát hiện:
+Recall = TP/(TP + FN) = 4/(4 + 2) = 4/6 == 0,667.
+F1 là trung bình điều hòa của Precision và Recall:
+F1 = 2*TP/(2*TP + FP + FN) = 8/(8 + 2 + 2) = 8/12 == 0,667.
+FPR là tỷ lệ tin hợp lệ bị đoán nhầm thành rác:
+FPR = FP/(FP + TN) = 2/(2 + 4) = 2/6 == 0,333.
+
+c/ Diễn giải
+
+Về Precision: mô hình đã đánh dấu 6 tin là rác (tin 2, 5, 6, 8, 9, 10), trong đó 4 tin đúng là rác và 2 tin (tin 8, 10) thật ra hợp lệ; như vậy cứ 3 tin bị đánh dấu thì có 2 tin đúng, tương ứng 66,7%.
+Về Recall: trong tập có 6 tin rác thật (tin 2, 4, 5, 6, 9, 11), mô hình bắt được 4 tin và để lọt 2 tin (tin 4, 11); tỷ lệ phát hiện là 4/6, tương ứng 66,7%.
+
+CÂU 3. HIỂU VÀ SỬ DỤNG CHỈ SỐ
+
+a/ Nhầm lẫn giữa FDR và FPR
+
+Cách gọi của bạn sinh viên là không đúng. Tỷ lệ FP/(TP + FP) có mẫu số là số dự đoán dương, nên nó biểu diễn qua Precision như sau:
+FP/(TP + FP) = (TP + FP - TP)/(TP + FP) = 1 - Precision.
+Đại lượng này là tỷ lệ báo động nhầm trong số các dự đoán dương (false discovery rate), không phải FPR.
+FPR đúng phải là: FPR = FP/(FP + TN).
+Hai mẫu số khác nhau về bản chất: TP + FP là tập các mẫu được mô hình dự đoán là dương (nhìn từ phía dự đoán), còn FP + TN là tập các mẫu thực sự âm (nhìn từ phía nhãn thật). Vì vậy 1 - Precision trả lời câu hỏi "trong những gì mô hình báo dương, bao nhiêu phần là sai", còn FPR trả lời "trong những mẫu âm thật, bao nhiêu phần bị báo nhầm".
+
+b/ F1 với Precision = 0,60 và Recall = 0,20
+
+F1 = 2 * Precision * Recall/(Precision + Recall) = 2 * 0,60 * 0,20/(0,60 + 0,20) = 0,24/0,80 = 0,300.
+Con số 0,400 mà bạn sinh viên báo cáo là trung bình cộng (0,60 + 0,20)/2, không phải F1. F1 được định nghĩa là trung bình điều hòa, luôn nhỏ hơn hoặc bằng trung bình cộng và bị kéo mạnh về phía giá trị thấp hơn. Ở đây Recall chỉ 0,20 nên F1 chỉ còn 0,300; trung bình cộng che mất điểm yếu này và làm mô hình trông tốt hơn thực tế. Do đó cách báo cáo đó sai cả về công thức lẫn về ý nghĩa.
+
+c/ Ràng buộc cho hệ thống phát hiện gian lận
+
+Yêu cầu "phát hiện ít nhất 90% giao dịch gian lận" nói về tỷ lệ giao dịch gian lận thật bị bắt được, nên chỉ số cần ràng buộc là Recall:
+Recall = TP/(TP + FN) >= 0,90.
+Mẫu số TP + FN chính là toàn bộ các giao dịch gian lận thực sự (gồm cả những giao dịch bị phát hiện lẫn bị bỏ sót).
+
+CÂU 4. DỮ LIỆU MẤT CÂN BẰNG VÀ MẪU SỐ BẰNG 0
+
+a/ Xác định TP, FN, FP, TN
+
+Tập có 600 sản phẩm: 24 lỗi (lớp dương) và 576 đạt (lớp âm). Mô hình đoán mọi sản phẩm đều đạt, nghĩa là không có dự đoán dương nào.
+Sản phẩm lỗi thật bị đoán là đạt: FN = 24.
+Sản phẩm đạt thật được đoán là đạt: TN = 576.
+Không có dự đoán dương nên TP = 0 và FP = 0.
+Tóm lại: TP = 0, FN = 24, FP = 0, TN = 576.
+
+b/ Accuracy và Recall
+
+Accuracy = (TP + TN)/600 = (0 + 576)/600 = 0,960.
+Recall = TP/(TP + FN) = 0/(0 + 24) = 0/24 = 0,000.
+Accuracy bằng 96% nhưng hoàn toàn không nói lên khả năng phát hiện lỗi: con số này chỉ phản ánh rằng 96% dữ liệu vốn là sản phẩm đạt, nên một mô hình "đoán bừa tất cả là đạt" cũng được 96%. Recall = 0 cho thấy mô hình không bắt được bất kỳ sản phẩm lỗi nào, tức là vô dụng với mục tiêu đặt ra.
+
+c/ Precision và F1
+
+Precision = TP/(TP + FP) = 0/(0 + 0) = 0/0, không xác định.
+Nguyên nhân: mô hình không dự đoán sản phẩm nào là lỗi, nên số dự đoán dương TP + FP = 0 và mẫu số bằng 0.
+F1 = 2*TP/(2*TP + FP + FN) = 2*0/(2*0 + 0 + 24) = 0/24 = 0,000.
+F1 vẫn tính được vì mẫu số là 24 (do FN = 24 khác 0), dù Precision không xác định. Giá trị F1 = 0 phản ánh đúng việc mô hình không phát hiện được lỗi.
+
+CÂU 5. LỰA CHỌN MÔ HÌNH THEO YÊU CẦU SỬ DỤNG
+
+Tập đánh giá có 300 bình luận: 60 vi phạm (lớp dương) và 240 hợp lệ (lớp âm).
+
+a/ Recall và FPR của từng mô hình
+
+Công thức: Recall = TP/(TP + FN) và FPR = FP/(FP + TN).
+Mô hình P (TP = 57, FN = 3, FP = 36, TN = 204):
+Recall(P) = 57/(57 + 3) = 57/60 = 0,950.
+FPR(P) = 36/(36 + 204) = 36/240 = 0,150.
+Mô hình Q (TP = 45, FN = 15, FP = 12, TN = 228):
+Recall(Q) = 45/(45 + 15) = 45/60 = 0,750.
+FPR(Q) = 12/(12 + 228) = 12/240 = 0,050.
+Kiểm tra lại: 57 + 3 = 45 + 15 = 60 bình luận vi phạm và 36 + 204 = 12 + 228 = 240 bình luận hợp lệ, khớp với đề.
+
+b/ Chế độ đánh dấu để con người kiểm tra
+
+Hai yêu cầu viết thành bất đẳng thức:
+Recall >= 0,95 (bắt được ít nhất 95% bình luận vi phạm).
+FPR <= 0,15 (đánh dấu nhầm không quá 15% bình luận hợp lệ).
+Đối chiếu bằng giá trị chưa làm tròn:
+P: Recall = 57/60 = 0,95, đúng bằng ngưỡng nên thỏa Recall >= 0,95; FPR = 36/240 = 0,15, cũng đúng bằng ngưỡng nên thỏa FPR <= 0,15. P đáp ứng đồng thời cả hai.
+Q: FPR = 0,05 <= 0,15 thỏa, nhưng Recall = 0,75 nhỏ hơn 0,95 nên vi phạm yêu cầu thứ nhất. Q không đáp ứng.
+Kết luận: chọn mô hình P.
+Vì sao không chọn theo F1: Q có F1 = 0,769 lớn hơn F1 của P là 0,745, nhưng Q lại không dùng được. F1 gộp Precision và Recall thành một số duy nhất với trọng số ngang nhau, nên một mô hình có Precision cao có thể "bù" cho Recall thấp và vẫn đạt F1 cao, trong khi yêu cầu sử dụng lại đòi hỏi từng chỉ số phải vượt ngưỡng riêng. Ngoài ra F1 không chứa TN nên không phản ánh FPR. Do đó F1 cao hơn không bảo đảm thỏa các ràng buộc cụ thể của bài toán.
+
+c/ Chế độ tự động ẩn bình luận
+
+Yêu cầu mới chỉ còn một ràng buộc: FPR <= 0,05, không giới hạn Recall.
+P: FPR = 0,15 > 0,05, không đáp ứng.
+Q: FPR = 12/240 = 0,05, bằng đúng ngưỡng nên thỏa FPR <= 0,05, đáp ứng.
+Kết luận: chọn mô hình Q.
+Số bình luận vi phạm mà Q bỏ sót là FN = 15 (trong tổng số 60 bình luận vi phạm).
