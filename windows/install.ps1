@@ -42,7 +42,9 @@ try {
         Write-Host "Dang cai .NET 8 SDK cho tai khoan hien tai..."
         $installer = Join-Path $temporary "dotnet-install.ps1"
         Invoke-WebRequest -UseBasicParsing -Uri "https://dot.net/v1/dotnet-install.ps1" -OutFile $installer
-        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installer -Channel 8.0 -Architecture auto -InstallDir $dotnetHome
+        # Omit -Architecture so dotnet-install.ps1 uses its default "<auto>"
+        # (plain "auto" is rejected and throws Architecture 'auto' not supported).
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installer -Channel 8.0 -InstallDir $dotnetHome
         if ($LASTEXITCODE -ne 0) { throw "Cai .NET 8 SDK that bai (exit code $LASTEXITCODE)." }
         $dotnetExe = Join-Path $dotnetHome "dotnet.exe"
         if (-not (Test-Path $dotnetExe)) { throw "Khong tim thay dotnet.exe sau khi cai dat." }

@@ -95,7 +95,7 @@ Bình | 22
 [[ENDTABLE]]
 ```
 
-Kích thước phải khớp dữ liệu, dùng `|` để ngăn cách ô. Ước tính cộng 1 giây cho mỗi hàng và 1 giây cho mỗi cột.
+Kích thước phải khớp dữ liệu, dùng `|` để ngăn cách ô. Ước tính cộng 1 giây cho mỗi hàng và 1 giây cho mỗi cột. Trong nội dung ô (ví dụ công thức `P(a|b)`), không dùng dấu `|` ASCII vì sẽ bị tách thành cột mới; dùng `∣` thay thế.
 
 ### Công thức
 
@@ -127,5 +127,35 @@ Bản Windows dùng cùng `settings.json` và cú pháp input với macOS, gồm
 Các yêu cầu môi trường Windows/cloud (SDK hoặc bản self-contained, desktop tương tác, quyền ứng dụng, Version history, trình duyệt và mạng) nằm tại [windows/REQUIREMENTS.md](windows/REQUIREMENTS.md).
 
 Lệnh cài nhanh trên máy Windows mới hoặc cloud, tự kiểm tra Git và .NET trước khi cài, nằm tại [windows/CAI-DAT-MAY-MOI.md](windows/CAI-DAT-MAY-MOI.md).
+
+### Cách chạy nhanh sau khi cài (`run.cmd`)
+
+Sau khi chạy script cài ở [windows/CAI-DAT-MAY-MOI.md](windows/CAI-DAT-MAY-MOI.md), bản build nằm tại:
+
+```text
+%LOCALAPPDATA%\HumanTyper\releases\<thư-mục-bản-mới-nhất>
+```
+
+Ví dụ máy hiện tại:
+
+```text
+C:\Users\Duong\AppData\Local\HumanTyper\releases\20261211-101653-a498b61f
+```
+
+1. Đặt / sửa file UTF-8 `.txt` trong thư mục `input` **của bản release đó** (không sửa nhầm `input/` ở repo khác nếu đang chạy bằng `run.cmd`).
+2. Mở PowerShell:
+
+```powershell
+cd "$env:LOCALAPPDATA\HumanTyper\releases\20261211-101653-a498b61f"
+.\run.cmd ten-file --dry-run
+.\run.cmd ten-file
+```
+
+3. Trong countdown: mở Google Docs (tiếng Việt nếu có bảng), đặt con trỏ, Alt+Tab sang Docs, để chuột yên. Không đưa chuột vào góc trên-trái (dừng khẩn cấp).
+4. Dừng khẩn cấp: chuột góc trên-trái, `Pause/Break`, hoặc `Ctrl + Alt + Shift + Escape`.
+5. Tool **không tự tiếp tục** khi dừng giữa chừng. Xóa phần đã gõ trong file `.txt` ở `input` của bản release, đặt con trỏ Docs ngay sau phần đã có, rồi chạy lại `.\run.cmd ten-file`.
+6. Trình duyệt và HumanTyper phải cùng mức quyền (cùng thường hoặc cùng Admin).
+
+Hướng dẫn ngắn cùng nội dung cũng nằm tại [windows/CACH-CHAY.txt](windows/CACH-CHAY.txt).
 
 Khi thay đổi cú pháp hoặc hành vi, cập nhật đồng thời README này và [chuyen-doi-text.md](chuyen-doi-text.md).

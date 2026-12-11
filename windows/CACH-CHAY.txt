@@ -1,0 +1,45 @@
+CÁCH CHẠY HUMANTYPER (Windows)
+
+1) Thư mục đang dùng
+   C:\Users\Duong\AppData\Local\HumanTyper\releases\20261211-101653-a498b61f
+
+2) Đặt / sửa file cần gõ tại đây (KHÔNG sửa D:\Humantyper nếu muốn chạy ngay):
+   C:\Users\Duong\AppData\Local\HumanTyper\releases\20261211-101653-a498b61f\input
+   File phải UTF-8, đuôi .txt
+
+3) Mở PowerShell, chạy:
+   cd "C:\Users\Duong\AppData\Local\HumanTyper\releases\20261211-101653-a498b61f"
+
+   Kiểm tra trước (không gõ):
+   .\run.cmd ten-file --dry-run
+
+   Gõ thật:
+   .\run.cmd ten-file
+
+   Ví dụ:
+   .\run.cmd 3123411059_NguyenThaiThuyDuong
+
+4) Trong lúc countdown:
+   - Mở Google Docs (giao diện tiếng Việt nếu có bảng)
+   - Click đặt con trỏ đúng chỗ muốn bắt đầu
+   - Alt+Tab sang Docs, để chuột yên
+   - KHÔNG đưa chuột vào góc trên-trái (đó là dừng khẩn cấp)
+
+5) Dừng khẩn cấp
+   - Chuột góc trên-trái màn hình
+   - Pause/Break
+   - Ctrl + Alt + Shift + Escape
+
+6) Nếu dừng giữa chừng (tool KHÔNG tự tiếp tục)
+   - Xóa phần đã gõ xong trong file .txt ở thư mục input AppData
+   - Đặt con trỏ Docs ngay sau phần đã có
+   - Chạy lại .\run.cmd ten-file
+
+7) Bảng trong file .txt phải viết kiểu:
+   [[TABLE số_hàngxsố_cột]]
+   ô1 | ô2 | ô3
+   [[ENDTABLE]]
+   Trong ô công thức, KHÔNG dùng dấu | (dùng ∣ thay thế), vì | dùng để tách cột.
+
+8) Lưu ý quyền
+   Trình duyệt và HumanTyper cùng mức quyền (cùng thường hoặc cùng Admin).
